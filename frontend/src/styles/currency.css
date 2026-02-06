@@ -1,0 +1,79 @@
+.currency-converter-container {
+    padding: 20px;
+}
+
+.currency-converter-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.converter-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.currency-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.currency-label {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.currency-input, .currency-select {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.currency-input {
+    width: 200px;
+}
+
+.currency-select {
+    width: 100px;
+}
+
+.currency-button {
+    background-color: #0d47a1;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.currency-result {
+    background-color: #e0f7fa;
+    border: 1px solid #b2ebf2;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.result-title {
+    font-weight: bold;
+    margin: 0;
+}
+
+.result-text {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+}

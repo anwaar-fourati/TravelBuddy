@@ -1,0 +1,11 @@
+/* Configuration du conteneur racine de React */
+#root {
+  width: 100%;
+  min-height: 100vh; /* S'assure que l'app fait au moins la hauteur de l'écran */
+  margin: 0;
+  padding: 0;
+  max-width: none; /* Annule la restriction de largeur de Vite */
+  text-align: left; /* Annule le centrage de texte par défaut */
+  display: flex;
+  flex-direction: column;
+}

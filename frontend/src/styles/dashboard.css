@@ -1,0 +1,38 @@
+/* src/styles/dashboard.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --sidebar-width: 260px; /* Doit correspondre à la largeur de ta sidebar */
+  --bg-light: #F0F8FF;
+}
+
+/* Container principal */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--bg-light);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Zone de contenu à droite (Celle qui contient le profil) */
+.dashboard-content {
+  /* 👇 C'EST LA LIGNE MAGIQUE : Pousse le contenu à droite */
+  margin-left: var(--sidebar-width); 
+  
+  /* Prend tout le reste de la largeur */
+  width: calc(100% - var(--sidebar-width)); 
+  
+  padding: 40px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Si jamais on est sur mobile, on enlève la marge (Responsive) */
+@media (max-width: 768px) {
+  .dashboard-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px;
+  }
+}

@@ -1,0 +1,101 @@
+/* src/styles/sidebar.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary: #89CFF0;       /* Bleu Pastel */
+  --primary-light: #E0F7FA; /* Bleu très clair pour le hover */
+  --text-color: #4A4A4A;
+  --bg-color: #F0F8FF;
+  --sidebar-width: 260px;
+}
+
+/* --- CONTENEUR PRINCIPAL (FIXE À GAUCHE) --- */
+.sidebar {
+  position: fixed; /* C'est ici que la magie opère : FIXE */
+  top: 0;
+  left: 0;
+  height: 100vh;   /* Prend toute la hauteur de l'écran */
+  width: var(--sidebar-width);
+  background-color: white;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.03); /* Ombre douce à droite */
+  display: flex;
+  flex-direction: column; /* Organise les éléments verticalement */
+  padding: 25px;
+  z-index: 1000; /* S'assure qu'elle est au-dessus du reste */
+  font-family: 'Poppins', sans-serif;
+}
+
+/* --- LOGO --- */
+.sidebar-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 40px; /* Espace sous le logo */
+}
+
+/* --- MENU (La liste) --- */
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1; /* Pousse le bouton déconnexion tout en bas */
+}
+
+/* --- ITEM DU MENU --- */
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Espace entre icône et texte */
+  padding: 12px 20px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Effet au survol */
+.menu-item:hover {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  transform: translateX(5px); /* Petit mouvement vers la droite */
+}
+
+/* État Actif (Onglet sélectionné) */
+.menu-item.active {
+  background-color: var(--primary);
+  color: white;
+  box-shadow: 0 4px 10px rgba(137, 207, 240, 0.4);
+}
+
+/* --- FOOTER / DÉCONNEXION --- */
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background-color: #FFF5F5; /* Fond rouge très très clair */
+  color: #FF6B6B; /* Texte rouge doux */
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  font-family: 'Poppins', sans-serif;
+}
+
+.logout-btn:hover {
+  background-color: #FFE0E0;
+  transform: translateY(-2px);
+}

@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary: #89CFF0;      /* Bleu Pastel */
+  --primary-dark: #5D9CEC;
+  --white: #FFFFFF;
+  --text: #333;
+}
+
+/* --- 1. ARRIÈRE-PLAN GLOBAL (Soft & Lumineux) --- */
+.auth-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-family: 'Poppins', sans-serif;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+
+  /* Image de fond : Ciel doux */
+  background: url('https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?q=80&w=1974&auto=format&fit=crop') no-repeat center center;
+  background-size: cover;
+  
+  /* Animation très lente */
+  animation: softMovement 60s linear infinite alternate;
+}
+
+@keyframes softMovement {
+  0% { background-position: 0% 50%; transform: scale(1); }
+  100% { background-position: 100% 50%; transform: scale(1.1); }
+}
+
+/* Voile blanc pour rendre le fond très discret (Soft) */
+.auth-body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(255, 255, 255, 0.6); 
+  backdrop-filter: blur(5px);
+  z-index: 0;
+}
+
+/* --- 2. LE CONTENEUR PRINCIPAL --- */
+.container {
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.15), 
+              0 10px 10px rgba(0,0,0,0.10);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  width: 850px;
+  min-height: 550px;
+  max-width: 100%;
+}
+
+/* --- TYPOGRAPHIE --- */
+h1 {
+  font-weight: bold;
+  margin: 0;
+  font-size: 1.8rem;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 22px;
+  margin: 20px 0 30px;
+  color: #666;
+}
+
+.text-muted {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 15px;
+  display: block;
+}
+
+a {
+  color: #333;
+  font-size: 13px;
+  text-decoration: none;
+  margin: 15px 0;
+  transition: 0.3s;
+}
+a:hover { color: var(--primary); }
+
+button {
+  border-radius: 25px;
+  border: 1px solid var(--primary);
+  background-color: var(--primary);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 12px 45px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: transform 80ms ease-in, background-color 0.3s;
+  cursor: pointer;
+  margin-top: 10px;
+}
+button:active { transform: scale(0.95); }
+button:focus { outline: none; }
+button.ghost { background-color: transparent; border-color: #FFFFFF; }
+button.btn-primary:hover { background-color: var(--primary-dark); }
+
+/* --- 3. FORMULAIRES (PARTIE BLANCHE) --- */
+form {
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  height: 100%;
+  text-align: center;
+}
+
+/* 👇 MODIFICATION ICI : Centrage du formulaire Login (Gauche) */
+.sign-in-container form {
+  /* On met + de padding à gauche pour pousser le contenu vers la droite */
+  padding: 0 10px 0 50px; 
+}
+
+/* 👇 MODIFICATION ICI : Centrage du formulaire Signup (Droite cachée au début) */
+.sign-up-container form {
+  /* On met + de padding à droite pour pousser le contenu vers la gauche */
+  padding: 0 70px 0 30px; 
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+  margin: 10px 0;
+}
+
+.input-wrapper .icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #bbb;
+}
+
+.input-wrapper input {
+  background-color: #f4f8f7;
+  border: none;
+  padding: 12px 15px 12px 45px;
+  width: 100%;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.95rem;
+  font-family: 'Poppins', sans-serif;
+}
+.input-wrapper input:focus { background: #fff; box-shadow: inset 0 0 0 2px var(--primary); }
+
+/* --- 4. LOGIQUE D'ANIMATION (SLIDER) --- */
+.form-container {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: all 0.6s ease-in-out;
+}
+.sign-in-container { left: 0; width: 50%; z-index: 2; }
+.container.right-panel-active .sign-in-container { transform: translateX(100%); }
+.sign-up-container { left: 0; width: 50%; opacity: 0; z-index: 1; }
+.container.right-panel-active .sign-up-container { 
+  transform: translateX(100%); opacity: 1; z-index: 5; animation: show 0.6s; 
+}
+@keyframes show { 0%, 49.99% { opacity: 0; z-index: 1; } 50%, 100% { opacity: 1; z-index: 5; } }
+
+/* --- 5. L'OVERLAY (IMAGE AVION) --- */
+.overlay-container {
+  position: absolute;
+  top: 0; left: 50%; width: 50%; height: 100%;
+  overflow: hidden;
+  transition: transform 0.6s ease-in-out;
+  z-index: 100;
+}
+.container.right-panel-active .overlay-container { transform: translateX(-100%); }
+
+.overlay {
+  /* Image avion + Filtre bleu léger (0.35) */
+  background: linear-gradient(rgba(137, 207, 240, 0.35), rgba(93, 156, 236, 0.35)), 
+              url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2074&auto=format&fit=crop');
+  
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  color: #FFFFFF;
+  position: relative;
+  left: -100%; height: 100%; width: 200%;
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+/* Ombre sur le texte blanc pour lisibilité */
+.overlay-panel h1, .overlay-panel p { text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+
+.container.right-panel-active .overlay { transform: translateX(50%); }
+
+.overlay-panel {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  top: 0; height: 100%; width: 50%;
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+
+/* 👇 MODIFICATION ICI : Centrage du panneau bleu "Re-bonjour" (Gauche) */
+.overlay-left {
+  transform: translateX(-20%);
+  /* On pousse le texte vers la droite pour centrer */
+  padding: 0 8px 0 10px; 
+}
+.container.right-panel-active .overlay-left { transform: translateX(0); }
+
+/* 👇 MODIFICATION ICI : Centrage du panneau bleu "L'aventure commence" (Droite) */
+.overlay-right {
+  right: 0;
+  transform: translateX(0);
+  /* On pousse le texte vers la gauche pour centrer */
+  padding: 0 8px 0 50px; 
+}
+.container.right-panel-active .overlay-right { transform: translateX(20%); }
+
+.logo-small { margin-bottom: 10px; }
